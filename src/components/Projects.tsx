@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, ImageIcon } from "lucide-react";
 
@@ -154,6 +154,97 @@ function ProjectSlider({ images, title }: { images: string[]; title: string }) {
   );
 }
 
+function ProjectCard({ project }: { project: Project }) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [mousePos, setMousePos] = useState<{ x: number; y: number } | null>(null);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    setMousePos({
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+    });
+  };
+
+  const handleMouseLeave = () => {
+    setMousePos(null);
+  };
+
+  return (
+    <article
+      ref={cardRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className="group relative rounded-2xl border border-slate-200/90 bg-white/50 p-5 sm:p-7 md:p-8 transition-colors duration-200 dark:border-zinc-800/90 dark:bg-zinc-950/50 overflow-hidden"
+    >
+      {/* Reactive Border Sheen (Glow follows cursor along border) */}
+      <div
+        className="pointer-events-none absolute -inset-[1px] rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        style={{
+          background: mousePos
+            ? `radial-gradient(350px circle at ${mousePos.x}px ${mousePos.y}px, var(--card-border-sheen), transparent 75%)`
+            : "none",
+          mask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+          WebkitMask:
+            "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+          maskComposite: "exclude",
+          WebkitMaskComposite: "xor",
+          padding: "1.5px",
+        }}
+      />
+
+      {/* Reactive Subtle Interior Ambient Highlight */}
+      <div
+        className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        style={{
+          background: mousePos
+            ? `radial-gradient(400px circle at ${mousePos.x}px ${mousePos.y}px, var(--spotlight-color), transparent 75%)`
+            : "none",
+        }}
+      />
+
+      <div className="relative z-10">
+        <h3 className="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white">
+          {project.title}
+        </h3>
+
+        {/* Tech Stack Badges */}
+        <div className="mt-2.5 flex flex-wrap gap-1.5">
+          {project.techStack.map((tech) => (
+            <span
+              key={tech}
+              className="rounded-md border border-slate-200/80 bg-slate-50 px-2 py-0.5 text-xs text-slate-600 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-400"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+
+        {/* Project Image Slider with Smooth Motion & Blended Outer Frame */}
+        <ProjectSlider images={project.images} title={project.title} />
+
+        {/* Problem & Solution */}
+        <div className="mt-4 flex flex-col gap-2.5 sm:gap-3 text-sm leading-relaxed text-slate-600 dark:text-zinc-400">
+          <p>
+            <strong className="font-semibold text-slate-900 dark:text-zinc-200">
+              Problem:{" "}
+            </strong>
+            {project.problem}
+          </p>
+
+          <p>
+            <strong className="font-semibold text-slate-900 dark:text-zinc-200">
+              Solution:{" "}
+            </strong>
+            {project.solution}
+          </p>
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export function Projects() {
   return (
     <motion.section
@@ -172,46 +263,7 @@ export function Projects() {
 
       <div className="flex flex-col gap-6 sm:gap-8">
         {projects.map((project) => (
-          <article
-            key={project.title}
-            className="rounded-xl border border-slate-200/90 bg-white/40 p-5 sm:p-7 md:p-8 transition-colors duration-200 hover:border-slate-300 dark:border-zinc-800/90 dark:bg-zinc-950/40 dark:hover:border-zinc-700"
-          >
-            <h3 className="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white">
-              {project.title}
-            </h3>
-
-            {/* Tech Stack Badges */}
-            <div className="mt-2.5 flex flex-wrap gap-1.5">
-              {project.techStack.map((tech) => (
-                <span
-                  key={tech}
-                  className="rounded-md border border-slate-200/80 bg-slate-50 px-2 py-0.5 text-xs text-slate-600 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-400"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-
-            {/* Project Image Slider with Smooth Motion & Blended Outer Frame */}
-            <ProjectSlider images={project.images} title={project.title} />
-
-            {/* Problem & Solution */}
-            <div className="mt-4 flex flex-col gap-2.5 sm:gap-3 text-sm leading-relaxed text-slate-600 dark:text-zinc-400">
-              <p>
-                <strong className="font-semibold text-slate-900 dark:text-zinc-200">
-                  Problem:{" "}
-                </strong>
-                {project.problem}
-              </p>
-
-              <p>
-                <strong className="font-semibold text-slate-900 dark:text-zinc-200">
-                  Solution:{" "}
-                </strong>
-                {project.solution}
-              </p>
-            </div>
-          </article>
+          <ProjectCard key={project.title} project={project} />
         ))}
       </div>
     </motion.section>

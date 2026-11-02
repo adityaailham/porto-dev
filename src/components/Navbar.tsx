@@ -3,13 +3,51 @@
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
+import { motion } from "framer-motion";
+
+const navItems = [
+  { id: "about", label: "About", hiddenOnMobile: true },
+  { id: "expertise", label: "Expertise", hiddenOnMobile: false },
+  { id: "projects", label: "Work", hiddenOnMobile: false },
+  { id: "contact", label: "Contact", hiddenOnMobile: false },
+];
 
 export function Navbar() {
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
+  const [activeSection, setActiveSection] = useState("about");
 
   useEffect(() => {
     setMounted(true);
+
+    const sectionIds = ["about", "expertise", "projects", "contact"];
+    const handleScroll = () => {
+      const scrollY = window.scrollY;
+      const windowHeight = window.innerHeight;
+      const documentHeight = document.documentElement.scrollHeight;
+
+      if (scrollY + windowHeight >= documentHeight - 50) {
+        setActiveSection("contact");
+        return;
+      }
+
+      for (let i = sectionIds.length - 1; i >= 0; i--) {
+        const id = sectionIds[i];
+        const el = document.getElementById(id);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= 160) {
+            setActiveSection(id);
+            break;
+          }
+        }
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const toggleTheme = () => {
@@ -50,32 +88,33 @@ export function Navbar() {
           aria-hidden="true"
         />
 
-        {/* Navigation Links */}
-        <nav className="flex items-center gap-1.5 sm:gap-4 md:gap-5 text-slate-600 dark:text-zinc-400 shrink-0">
-          <a
-            href="#projects"
-            className="px-1 py-0.5 transition-colors hover:text-slate-900 dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:focus-visible:ring-zinc-600 rounded-sm"
-          >
-            Work
-          </a>
-          <a
-            href="#expertise"
-            className="px-1 py-0.5 transition-colors hover:text-slate-900 dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:focus-visible:ring-zinc-600 rounded-sm"
-          >
-            Expertise
-          </a>
-          <a
-            href="#about"
-            className="hidden md:inline px-1 py-0.5 transition-colors hover:text-slate-900 dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:focus-visible:ring-zinc-600 rounded-sm"
-          >
-            About
-          </a>
-          <a
-            href="#contact"
-            className="px-1 py-0.5 transition-colors hover:text-slate-900 dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:focus-visible:ring-zinc-600 rounded-sm"
-          >
-            Contact
-          </a>
+        {/* Navigation Links with Scrollspy & Smooth Active Pill */}
+        <nav className="flex items-center gap-1 sm:gap-1.5 md:gap-2 text-slate-600 dark:text-zinc-400 shrink-0">
+          {navItems.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                className={`relative px-2 sm:px-2.5 py-0.5 rounded-full text-xs sm:text-sm transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:focus-visible:ring-zinc-600 ${
+                  item.hiddenOnMobile ? "hidden md:inline-block" : "inline-block"
+                } ${
+                  isActive
+                    ? "text-slate-950 font-medium dark:text-white"
+                    : "text-slate-600 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white"
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="activeNavPill"
+                    className="absolute inset-0 rounded-full bg-slate-200/80 dark:bg-zinc-800/80 -z-10"
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  />
+                )}
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
 
         {/* Divider */}

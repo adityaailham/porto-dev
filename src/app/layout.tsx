@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { InteractiveGridBackground } from "@/components/InteractiveGridBackground";
 import "./globals.css";
 
 const inter = Inter({
@@ -31,7 +32,8 @@ export default function RootLayout({
         className={`${inter.className} min-h-screen bg-white text-slate-900 transition-colors duration-300 dark:bg-black dark:text-zinc-100 antialiased`}
       >
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          {children}
+          <InteractiveGridBackground />
+          <div className="relative z-10">{children}</div>
         </ThemeProvider>
       </body>
     </html>

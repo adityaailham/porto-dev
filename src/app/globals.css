@@ -2,6 +2,20 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+:root {
+  --spotlight-color: rgba(15, 23, 42, 0.045);
+  --grid-color: rgba(0, 0, 0, 0.06);
+  --grid-hover-color: rgba(0, 0, 0, 0.12);
+  --card-border-sheen: rgba(15, 23, 42, 0.25);
+}
+
+.dark {
+  --spotlight-color: rgba(255, 255, 255, 0.07);
+  --grid-color: rgba(255, 255, 255, 0.05);
+  --grid-hover-color: rgba(255, 255, 255, 0.12);
+  --card-border-sheen: rgba(255, 255, 255, 0.35);
+}
+
 html {
   overflow-x: clip;
 }
