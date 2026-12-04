@@ -33,7 +33,7 @@ export function Hero() {
 
         <div className="flex flex-wrap items-center gap-3 pt-2">
           <a
-            href="mailto:aditir020100@gmail.com"
+            href="mailto:hello.adityailham@gmail.com"
             className="inline-flex min-h-[44px] items-center justify-center gap-2.5 rounded-lg bg-slate-900 px-6 py-3 text-sm font-medium text-white transition-colors duration-200 hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:bg-white dark:text-black dark:hover:bg-zinc-200 dark:focus-visible:ring-zinc-400 cursor-pointer"
           >
             <Mail className="h-4 w-4" aria-hidden="true" />
