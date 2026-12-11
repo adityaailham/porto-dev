@@ -2,12 +2,13 @@
 
 import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight, ImageIcon } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, ImageIcon } from "lucide-react";
 
 interface Project {
   title: string;
   techStack: string[];
   images: string[];
+  demoUrl: string;
   problem: string;
   solution: string;
 }
@@ -17,6 +18,7 @@ const projects: Project[] = [
     title: "Dalas Swalayan Enterprise System",
     techStack: ["Next.js", "React", "TypeScript", "Prisma ORM", "MySQL", "Tailwind CSS"],
     images: ["/Dalas1.png", "/Dalas2.png"],
+    demoUrl: "https://dalas-swalayan-demo.vercel.app/",
     problem:
       "Managing physical supermarket catalogs and promotional campaigns manually caused persistent data discrepancies between store shelves and customer information, making pre-visit shopping planning difficult.",
     solution:
@@ -26,6 +28,7 @@ const projects: Project[] = [
     title: "Estate Developer Management System",
     techStack: ["Next.js", "React", "TypeScript", "SQLite", "Tailwind CSS"],
     images: ["/Estate1.png", "/Estate2.png"],
+    demoUrl: "https://estate-developer-demo.vercel.app/",
     problem:
       "Residential development cost tracking, warehouse material dispatches, and contractor labor rates suffered from frequent budget overruns due to slow, manual, and error-prone Cost of Goods Sold calculations.",
     solution:
@@ -239,6 +242,19 @@ function ProjectCard({ project }: { project: Project }) {
             </strong>
             {project.solution}
           </p>
+        </div>
+
+        {/* Live Demo */}
+        <div className="mt-5">
+          <a
+            href={project.demoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-slate-900 px-5 py-2.5 text-sm font-medium text-white transition-colors duration-200 hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:bg-white dark:text-black dark:hover:bg-zinc-200 dark:focus-visible:ring-zinc-400 cursor-pointer"
+          >
+            Live Demo
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </a>
         </div>
       </div>
     </article>
