@@ -3,6 +3,8 @@
 import { motion } from "framer-motion";
 import { Mail } from "lucide-react";
 import { GithubIcon } from "@/components/GithubIcon";
+import TechText from "@/components/reactbits/tech-text";
+import Magnet from "@/components/reactbits/magnet";
 
 export function Hero() {
   return (
@@ -19,9 +21,17 @@ export function Hero() {
           Hello, I am
         </span>
 
-        <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-slate-900 dark:text-white leading-[1.15]">
-          Aditya Ilham Ramadhan
-        </h1>
+        <h1 className="sr-only">Aditya Ilham Ramadhan</h1>
+        <div className="h-16 w-full max-w-[480px] sm:h-20 md:h-24" aria-hidden="true">
+          <TechText
+            text="Aditya Ilham Ramadhan"
+            align="left"
+            fontWeight={700}
+            intro="assemble"
+            introDuration={1.5}
+            className="text-slate-900 dark:text-white"
+          />
+        </div>
 
         <p className="text-sm sm:text-base font-medium text-slate-800 dark:text-zinc-300">
           Web Developer · Strategy & Business · Technology & Product · Collaboration & Execution
@@ -32,23 +42,27 @@ export function Hero() {
         </p>
 
         <div className="flex flex-wrap items-center gap-3 pt-2">
-          <a
-            href="mailto:hello.adityailham@gmail.com"
-            className="inline-flex min-h-[44px] items-center justify-center gap-2.5 rounded-lg bg-slate-900 px-6 py-3 text-sm font-medium text-white transition-colors duration-200 hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:bg-white dark:text-black dark:hover:bg-zinc-200 dark:focus-visible:ring-zinc-400 cursor-pointer"
-          >
-            <Mail className="h-4 w-4" aria-hidden="true" />
-            <span>Send Email</span>
-          </a>
+          <Magnet magnetStrength={4} maxOffset={10}>
+            <a
+              href="mailto:hello.adityailham@gmail.com"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2.5 rounded-lg bg-slate-900 px-6 py-3 text-sm font-medium text-white transition-colors duration-200 hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:bg-white dark:text-black dark:hover:bg-zinc-200 dark:focus-visible:ring-zinc-400 cursor-pointer"
+            >
+              <Mail className="h-4 w-4" aria-hidden="true" />
+              <span>Send Email</span>
+            </a>
+          </Magnet>
 
-          <a
-            href="https://github.com/adityaailham"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center justify-center gap-2.5 rounded-lg border border-slate-300 bg-transparent px-6 py-3 text-sm font-medium text-slate-800 transition-colors duration-200 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:border-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-900 dark:focus-visible:ring-zinc-400 cursor-pointer"
-          >
-            <GithubIcon className="h-4 w-4" />
-            <span>GitHub</span>
-          </a>
+          <Magnet magnetStrength={4} maxOffset={10}>
+            <a
+              href="https://github.com/adityaailham"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2.5 rounded-lg border border-slate-300 bg-transparent px-6 py-3 text-sm font-medium text-slate-800 transition-colors duration-200 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:border-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-900 dark:focus-visible:ring-zinc-400 cursor-pointer"
+            >
+              <GithubIcon className="h-4 w-4" />
+              <span>GitHub</span>
+            </a>
+          </Magnet>
         </div>
       </div>
     </motion.section>

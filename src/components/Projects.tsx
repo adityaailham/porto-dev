@@ -34,6 +34,16 @@ const projects: Project[] = [
     solution:
       "Developed a lightweight Cost Control & Monitoring System (CCMS) ERP powered by a FIFO inventory engine, actual material coefficient analysis, dynamic cost sheets, and automated cost freezing upon unit handover.",
   },
+  {
+    title: "Computer Assisted Test (CAT) — SKD CPNS Practice App",
+    techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "shadcn/ui", "Turso (libSQL)", "Vercel"],
+    images: ["/CAT1.png", "/CAT2.png"],
+    demoUrl: "https://cat-demo-murex.vercel.app/",
+    problem:
+      "SKD preparation needs a realistic 110-question CAT simulation with per-subject passing-grade checks, instead of practising from scattered PDFs.",
+    solution:
+      "Built a full-stack practice app with per-subject Latihan and a full 110-question / 100-minute Ujian simulation, passing-grade checks (TWK 65 / TIU 80 / TKP 166), a 550-question bank in 15 batches, plus Dashboard, Riwayat, and Admin batch management with import and backup.",
+  },
 ];
 
 const slideVariants = {
@@ -87,7 +97,7 @@ function ProjectSlider({ images, title }: { images: string[]; title: string }) {
   return (
     <div className="relative my-4 sm:my-5 rounded-2xl border border-slate-200/70 bg-slate-100/60 p-1.5 sm:p-2 transition-colors duration-300 dark:border-zinc-800/80 dark:bg-zinc-900/40">
       {/* Inner Image Canvas */}
-      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl bg-slate-950">
+      <div className="relative aspect-[21/10] w-full overflow-hidden rounded-xl bg-slate-100 dark:bg-zinc-900">
         <AnimatePresence initial={false} custom={direction}>
           <motion.img
             key={page}
@@ -99,7 +109,7 @@ function ProjectSlider({ images, title }: { images: string[]; title: string }) {
             exit="exit"
             transition={{ duration: 0.35, ease: "easeInOut" }}
             alt={`${title} preview ${imageIndex + 1}`}
-            className="absolute inset-0 h-full w-full object-cover object-top select-none"
+            className="absolute inset-0 h-full w-full object-contain select-none"
           />
         </AnimatePresence>
 
@@ -115,29 +125,23 @@ function ProjectSlider({ images, title }: { images: string[]; title: string }) {
           aria-hidden="true"
         />
 
-        {/* Slider Controls */}
-        {images.length > 1 && (
-          <>
-            <button
-              type="button"
-              onClick={() => paginate(-1)}
-              aria-label="Previous slide"
-              className="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 flex h-8 w-8 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-sm transition-colors hover:bg-black/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer"
-            >
-              <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-            </button>
+      </div>
 
-            <button
-              type="button"
-              onClick={() => paginate(1)}
-              aria-label="Next slide"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 flex h-8 w-8 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-sm transition-colors hover:bg-black/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer"
-            >
-              <ChevronRight className="h-4 w-4" aria-hidden="true" />
-            </button>
+      {/* Slider Controls */}
+      {images.length > 1 && (
+        <div className="mt-2 flex items-center justify-between px-1 pb-1">
+          <button
+            type="button"
+            onClick={() => paginate(-1)}
+            aria-label="Previous slide"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-200/80 bg-white text-slate-700 transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:focus-visible:ring-zinc-400 cursor-pointer"
+          >
+            <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+          </button>
 
+          <div className="flex items-center gap-3">
             {/* Dots Indicator */}
-            <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 rounded-full bg-black/60 px-2.5 py-1 backdrop-blur-sm">
+            <div className="flex items-center gap-1.5">
               {images.map((_, idx) => (
                 <button
                   key={idx}
@@ -145,14 +149,33 @@ function ProjectSlider({ images, title }: { images: string[]; title: string }) {
                   onClick={() => goToSlide(idx)}
                   aria-label={`Go to slide ${idx + 1}`}
                   className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                    imageIndex === idx ? "w-4 bg-white" : "w-1.5 bg-white/50 hover:bg-white/80"
+                    imageIndex === idx
+                      ? "w-4 bg-slate-900 dark:bg-white"
+                      : "w-1.5 bg-slate-300 hover:bg-slate-400 dark:bg-zinc-700 dark:hover:bg-zinc-600"
                   }`}
                 />
               ))}
             </div>
-          </>
-        )}
-      </div>
+
+            {/* Slide Counter */}
+            <span
+              className="text-xs font-medium tabular-nums text-slate-500 dark:text-zinc-400"
+              aria-live="polite"
+            >
+              {imageIndex + 1} / {images.length}
+            </span>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => paginate(1)}
+            aria-label="Next slide"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-200/80 bg-white text-slate-700 transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:focus-visible:ring-zinc-400 cursor-pointer"
+          >
+            <ChevronRight className="h-5 w-5" aria-hidden="true" />
+          </button>
+        </div>
+      )}
     </div>
   );
 }

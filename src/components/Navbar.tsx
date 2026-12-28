@@ -2,8 +2,8 @@
 
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
-import { Moon, Sun } from "lucide-react";
 import { motion } from "framer-motion";
+import { AnimatedThemeToggler } from "@/components/magicui/animated-theme-toggler";
 
 const navItems = [
   { id: "about", label: "About", hiddenOnMobile: true },
@@ -49,10 +49,6 @@ export function Navbar() {
 
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  const toggleTheme = () => {
-    setTheme(resolvedTheme === "dark" ? "light" : "dark");
-  };
 
   return (
     <header className="fixed top-3.5 sm:top-5 left-1/2 -translate-x-1/2 z-50 w-max max-w-[calc(100vw-1.5rem)]">
@@ -124,28 +120,21 @@ export function Navbar() {
         />
 
         {/* Theme Toggle */}
-        <button
-          type="button"
-          onClick={toggleTheme}
-          aria-label={
-            mounted
-              ? resolvedTheme === "dark"
+        {mounted ? (
+          <AnimatedThemeToggler
+            variant="rectangle"
+            theme={resolvedTheme === "dark" ? "dark" : "light"}
+            onThemeChange={setTheme}
+            aria-label={
+              resolvedTheme === "dark"
                 ? "Switch to light theme"
                 : "Switch to dark theme"
-              : "Toggle theme"
-          }
-          className="inline-flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center text-slate-600 transition-colors hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:focus-visible:ring-zinc-600 rounded cursor-pointer shrink-0"
-        >
-          {mounted ? (
-            resolvedTheme === "dark" ? (
-              <Sun className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
-            ) : (
-              <Moon className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
-            )
-          ) : (
-            <span className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
-          )}
-        </button>
+            }
+            className="inline-flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center text-slate-600 transition-colors hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:focus-visible:ring-zinc-600 rounded cursor-pointer shrink-0 [&_svg]:h-3.5 [&_svg]:w-3.5 sm:[&_svg]:h-4 sm:[&_svg]:w-4"
+          />
+        ) : (
+          <span className="h-7 w-7 sm:h-8 sm:w-8" aria-hidden="true" />
+        )}
       </div>
     </header>
   );
